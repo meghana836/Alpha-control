@@ -101,7 +101,11 @@ fun AlphaControlApp(activity: MainActivity) {
                 Spacer(Modifier.height(20.dp))
                 when (tab) {
                     0 -> NetworkScreen(gateway, localIp, scanning, scanMessage, ::scanNetwork) {
-                        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://$gateway")))
+                        // Fall back to the known Airtel gateway if DHCP detection is unavailable.
+                        val parts = gateway.split(".")
+                        val validGateway = parts.size == 4 && parts.all { it.toIntOrNull() in 0..255 }
+                        val routerAddress = if (validGateway) gateway else "192.168.1.1"
+                        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://$routerAddress")))
                     }
                     1 -> DevicesScreen(devices, scanning, scanMessage, ::scanNetwork)
                     2 -> ControlScreen()
