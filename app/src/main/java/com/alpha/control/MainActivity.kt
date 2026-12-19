@@ -73,6 +73,8 @@ fun AlphaControlApp(activity: MainActivity) {
         }.start()
     }
 
+    LaunchedEffect(Unit) { scanNetwork() }
+
     MaterialTheme(colorScheme = lightColorScheme(primary = Purple, background = Back, surface = Color.White)) {
         Scaffold(
             containerColor = Back,
